@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sociology Notes – AHSEC H.S.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Hind:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap">
+<style>
+:root{--bg:#fbfaf5;--ink:#1d2433;--mute:#5d6578;--line:#c9d6ea;--margin:#d9534f;--card:#ffffff;--btn:#1d2433;--btnt:#fbfaf5;--ok:#1f7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a26;--ink:#eef0f6;--mute:#9aa3b8;--line:#26324a;--margin:#ef7b76;--card:#1b2333;--btn:#eef0f6;--btnt:#141a26;--ok:#5fd09a}}
+:root[data-theme="dark"]{--bg:#141a26;--ink:#eef0f6;--mute:#9aa3b8;--line:#26324a;--margin:#ef7b76;--card:#1b2333;--btn:#eef0f6;--btnt:#141a26;--ok:#5fd09a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Hind,'Noto Sans Bengali',system-ui,sans-serif;
+background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px 90px 34px;position:relative}
+.wrap::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--margin);opacity:.55}
+h1,h2,h3{font-family:Lora,'Noto Serif Bengali',Georgia,serif;line-height:1.3;margin:0}
+header{padding:22px 0 18px}
+h1{font-size:2.1rem}
+.sub{color:var(--mute);margin:10px 0 0}
+.lang{display:flex;gap:8px;margin-bottom:22px}
+.lang button{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:6px 14px}
+.lang button[aria-pressed="true"]{background:var(--btn);color:var(--btnt)}
+.tag{display:inline-block;background:var(--card);border:1.5px solid var(--ink);padding:2px 10px;border-radius:4px;font-weight:600;font-size:.9rem;margin-bottom:12px}
+h2{font-size:1.3rem;margin:30px 0 12px}
+.item{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+.item h3{font-size:1.1rem}
+.item p{margin:4px 0 10px;color:var(--mute);font-size:.95rem;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:Lora,serif;font-weight:700;font-size:1.3rem}
+.price s{font-family:Hind,sans-serif;font-weight:400;color:var(--mute);font-size:.9rem;margin-left:6px}
+button,.btn{font:600 1rem Hind,'Noto Sans Bengali',sans-serif;background:var(--btn);color:var(--btnt);border:0;border-radius:6px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.best{border-width:2.5px}
+.best .tag{margin:0 0 6px;font-size:.8rem}
+.steps{padding-left:20px}
+footer{color:var(--mute);font-size:.85rem;margin-top:34px}
+#sheet{position:fixed;inset:0;background:rgba(10,14,24,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:620px;border-radius:14px 14px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto;border:1.5px solid var(--ink);border-bottom:0}
+.panel h3{font-size:1.25rem}
+.box{background:var(--card);border:1.5px dashed var(--ink);border-radius:6px;padding:10px 12px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;word-break:break-all}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ok{color:var(--ok);font-weight:600;min-height:1.4em;margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">English</button>
+    <button type="button" data-l="as" aria-pressed="false">অসমীয়া</button>
+  </div>
+  <span class="tag" data-k="tag"></span>
+  <h1 data-k="h1"></h1>
+  <p class="sub" data-k="sub"></p>
+</header>
+
+<h2 data-k="buy"></h2>
+<div id="list"></div>
+
+<h2 data-k="how"></h2>
+<ol class="steps">
+  <li data-k="s1"></li>
+  <li data-k="s2"></li>
+  <li data-k="s3"></li>
+</ol>
+
+<footer><span id="sname"></span> <span data-k="foot"></span></footer>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="panel">
+    <h3 id="pt"></h3>
+    <p style="margin:4px 0 0"><span data-k="amt"></span> <strong id="pamt"></strong></p>
+    <a class="btn" id="payBtn" href="#" style="display:block;margin-top:14px" data-k="pay"></a>
+    <p style="margin:14px 0 0;color:var(--mute);font-size:.92rem" data-k="manual"></p>
+    <div class="box"><strong id="upiid"></strong><button class="ghost" id="copyBtn" type="button" data-k="copy"></button></div>
+    <p id="note" style="margin:0;color:var(--mute);font-size:.92rem"></p>
+    <p class="ok" id="msg" aria-live="polite"></p>
+    <div class="stack">
+      <a class="btn" id="waBtn" href="#" data-k="paid"></a>
+      <button class="ghost" id="closeBtn" type="button" data-k="close"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const UPI_ID = "jyotismoy1-2@okhdfcbank";
+const TELEGRAM = "HSsupport9";
+const SELLER = "HS Support";
+
+const T = {
+ en:{tag:"AHSEC H.S. · Class 11 and 12", h1:"Sociology Notes",
+  sub:"Exam-ready chapter notes, important questions and previous year papers. Pay by UPI, get your PDF on Telegram.",
+  buy:"Buy notes", how:"How it works", s1:"Tap Buy and pay with any UPI app.", s2:"Send the payment screenshot on Telegram.", s3:"Get your PDF within a few hours.",
+  foot:"Original notes. Digital product, no refund after delivery.", bn:"Buy now", best:"Best value",
+  amt:"Amount:", pay:"Pay with UPI app", manual:"Or pay manually to this UPI ID:", copy:"Copy",
+  paid:"I paid – send screenshot on Telegram", close:"Close", copied:"UPI ID copied.", nocopy:"Copy not available. Select the UPI ID above.",
+  note:(p,n)=>"In the chat, send your screenshot and write: I paid ₹"+p+" for "+n},
+ as:{tag:"AHSEC উচ্চতৰ মাধ্যমিক · একাদশ আৰু দ্বাদশ শ্ৰেণী", h1:"সমাজবিজ্ঞানৰ নোট",
+  sub:"পৰীক্ষাৰ বাবে সাজু অধ্যায়ভিত্তিক নোট, গুৰুত্বপূৰ্ণ প্ৰশ্ন আৰু আগৰ বছৰৰ প্ৰশ্নকাকত। UPI ৰে পেমেণ্ট কৰক, Telegram ত PDF লওক।",
+  buy:"নোট কিনক", how:"কেনেকৈ কাম কৰে", s1:"এতিয়াই কিনক ত টিপি যিকোনো UPI এপেৰে পেমেণ্ট কৰক।", s2:"Telegram ত পেমেণ্টৰ স্ক্ৰীণশ্বট পঠিয়াওক।", s3:"কেইঘণ্টামানৰ ভিতৰত আপোনাৰ PDF পাব।",
+  foot:"মৌলিক নোট। ডিজিটেল সামগ্ৰী, পঠিওৱাৰ পিছত ধন ঘূৰাই দিয়া নহয়।", bn:"এতিয়াই কিনক", best:"সৰ্বোত্তম মূল্য",
+  amt:"পৰিমাণ:", pay:"UPI এপেৰে পেমেণ্ট কৰক", manual:"বা এই UPI ID ত নিজে পেমেণ্ট কৰক:", copy:"কপি কৰক",
+  paid:"মই পেমেণ্ট কৰিলোঁ – Telegram ত স্ক্ৰীণশ্বট পঠিয়াওক", close:"বন্ধ কৰক", copied:"UPI ID কপি হ'ল।", nocopy:"কপি কৰিব নোৱাৰি। ওপৰৰ UPI ID টো বাছি লওক।",
+  note:(p,n)=>"চেটত স্ক্ৰীণশ্বট পঠিয়াই লিখক: মই ₹"+p+" দিলোঁ, "+n+" ৰ বাবে।"}
+};
+const PRODUCTS = [
+ {id:"c11", price:99, mrp:149,
+  en:["Class 11 Sociology – Full Notes","Introducing Sociology, Terms and Concepts, Social Institutions, Culture and Socialisation, Research Methods."],
+  as:["একাদশ শ্ৰেণীৰ সমাজবিজ্ঞান – সম্পূৰ্ণ নোট","সমাজবিজ্ঞানৰ পৰিচয়, শব্দ আৰু ধাৰণা, সামাজিক প্ৰতিষ্ঠান, সংস্কৃতি আৰু সামাজিকীকৰণ, গৱেষণা পদ্ধতি।"]},
+ {id:"c12", price:99, mrp:149,
+  en:["Class 12 Sociology – Full Notes","Indian Society, Demographic Structure, Social Inequality, Cultural Diversity, Social Change and Development."],
+  as:["দ্বাদশ শ্ৰেণীৰ সমাজবিজ্ঞান – সম্পূৰ্ণ নোট","ভাৰতীয় সমাজ, জনসংখ্যাৰ গঠন, সামাজিক অসমতা, সাংস্কৃতিক বৈচিত্ৰ্য, সামাজিক পৰিৱৰ্তন আৰু উন্নয়ন।"]},
+ {id:"imp", price:49, mrp:79,
+  en:["Important Questions + Previous Year Papers","Most repeated AHSEC questions with model answers. Class 11 and 12."],
+  as:["গুৰুত্বপূৰ্ণ প্ৰশ্ন + আগৰ বছৰৰ প্ৰশ্নকাকত","AHSEC ত বাৰে বাৰে অহা প্ৰশ্ন আৰু আদৰ্শ উত্তৰ। একাদশ আৰু দ্বাদশ দুয়ো শ্ৰেণী।"]},
+ {id:"all", price:199, mrp:327, best:true,
+  en:["Complete Combo (Class 11 + 12 + Questions)","Everything above in one bundle. Best value."],
+  as:["সম্পূৰ্ণ কম্বো (একাদশ + দ্বাদশ + প্ৰশ্ন)","ওপৰৰ সকলো এটা বাণ্ডলত। আটাইতকৈ লাভজনক।"]}
+];
+
+const $ = id => document.getElementById(id);
+let lang = "en", current = null;
+try { const s = localStorage.getItem("lang"); if (s === "as" || s === "en") lang = s; } catch (e) {}
+
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-k]").forEach(el => { el.textContent = t[el.dataset.k]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  $("sname").textContent = SELLER;
+  $("list").innerHTML = PRODUCTS.map(p => `
+   <div class="item ${p.best ? "best" : ""}">
+    ${p.best ? '<span class="tag">' + t.best + '</span>' : ""}
+    <h3>${p[lang][0]}</h3><p>${p[lang][1]}</p>
+    <div class="row"><span class="price">₹${p.price}<s>₹${p.mrp}</s></span>
+    <button type="button" data-id="${p.id}">${t.bn}</button></div>
+   </div>`).join("");
+  if (current) fillSheet();
+}
+function fillSheet(){
+  const t = T[lang], name = current[lang][0];
+  $("pt").textContent = name;
+  $("pamt").textContent = "₹" + current.price;
+  $("note").textContent = t.note(current.price, name);
+}
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("button[data-l]"); if (!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem("lang", lang); } catch (err) {}
+  render();
+});
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  current = PRODUCTS.find(p => p.id === b.dataset.id);
+  fillSheet();
+  $("upiid").textContent = UPI_ID;
+  $("msg").textContent = "";
+  $("payBtn").href = "upi://pay?pa=" + encodeURIComponent(UPI_ID) + "&pn=" + encodeURIComponent(SELLER) +
+    "&am=" + current.price + "&cu=INR&tn=" + encodeURIComponent("Sociology notes " + current.id);
+  $("waBtn").href = "https://t.me/" + TELEGRAM;
+  $("sheet").classList.add("on");
+  $("closeBtn").focus();
+});
+function close(){ $("sheet").classList.remove("on"); current = null; }
+$("closeBtn").onclick = close;
+$("sheet").addEventListener("click", e => { if (e.target.id === "sheet") close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+$("copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText(UPI_ID); $("msg").textContent = T[lang].copied; }
+  catch (err) { $("msg").textContent = T[lang].nocopy; }
+};
+render();
+</script>
+</body>
+</html>
