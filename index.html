@@ -38,6 +38,8 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .best .tag{margin:0 0 6px;font-size:.8rem}
 .steps{padding-left:20px}
 footer{color:var(--mute);font-size:.85rem;margin-top:34px}
+.locked{opacity:.55;filter:grayscale(1)}
+.locked button{background:var(--mute);cursor:not-allowed}
 #sheet{position:fixed;inset:0;background:rgba(10,14,24,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
 #sheet.on{display:flex}
 .panel{background:var(--bg);width:100%;max-width:620px;border-radius:14px 14px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto;border:1.5px solid var(--ink);border-bottom:0}
@@ -94,14 +96,14 @@ const TELEGRAM = "HSsupport9";
 const SELLER = "HS Support";
 
 const T = {
- en:{tag:"AHSEC H.S. · Class 11 and 12", h1:"Sociology Notes",
+ en:{soon:"Coming soon", tag:"AHSEC H.S. · Class 11 and 12", h1:"Sociology Notes",
   sub:"Exam-ready chapter notes, important questions and previous year papers. Pay by UPI, get your PDF on Telegram.",
   buy:"Buy notes", how:"How it works", s1:"Tap Buy and pay with any UPI app.", s2:"Send the payment screenshot on Telegram.", s3:"Get your PDF within a few hours.",
   foot:"Original notes. Digital product, no refund after delivery.", bn:"Buy now", best:"Best value",
   amt:"Amount:", pay:"Pay with UPI app", manual:"Or pay manually to this UPI ID:", copy:"Copy",
   paid:"I paid – send screenshot on Telegram", close:"Close", copied:"UPI ID copied.", nocopy:"Copy not available. Select the UPI ID above.",
   note:(p,n)=>"In the chat, send your screenshot and write: I paid ₹"+p+" for "+n},
- as:{tag:"AHSEC উচ্চতৰ মাধ্যমিক · একাদশ আৰু দ্বাদশ শ্ৰেণী", h1:"সমাজবিজ্ঞানৰ নোট",
+ as:{soon:"শীঘ্ৰে আহিব", tag:"AHSEC উচ্চতৰ মাধ্যমিক · একাদশ আৰু দ্বাদশ শ্ৰেণী", h1:"সমাজবিজ্ঞানৰ নোট",
   sub:"পৰীক্ষাৰ বাবে সাজু অধ্যায়ভিত্তিক নোট, গুৰুত্বপূৰ্ণ প্ৰশ্ন আৰু আগৰ বছৰৰ প্ৰশ্নকাকত। UPI ৰে পেমেণ্ট কৰক, Telegram ত PDF লওক।",
   buy:"নোট কিনক", how:"কেনেকৈ কাম কৰে", s1:"এতিয়াই কিনক ত টিপি যিকোনো UPI এপেৰে পেমেণ্ট কৰক।", s2:"Telegram ত পেমেণ্টৰ স্ক্ৰীণশ্বট পঠিয়াওক।", s3:"কেইঘণ্টামানৰ ভিতৰত আপোনাৰ PDF পাব।",
   foot:"মৌলিক নোট। ডিজিটেল সামগ্ৰী, পঠিওৱাৰ পিছত ধন ঘূৰাই দিয়া নহয়।", bn:"এতিয়াই কিনক", best:"সৰ্বোত্তম মূল্য",
@@ -110,16 +112,16 @@ const T = {
   note:(p,n)=>"চেটত স্ক্ৰীণশ্বট পঠিয়াই লিখক: মই ₹"+p+" দিলোঁ, "+n+" ৰ বাবে।"}
 };
 const PRODUCTS = [
- {id:"c11", price:99, mrp:149,
+ {id:"c11", soon:true, price:99, mrp:149,
   en:["Class 11 Sociology – Full Notes","Introducing Sociology, Terms and Concepts, Social Institutions, Culture and Socialisation, Research Methods."],
   as:["একাদশ শ্ৰেণীৰ সমাজবিজ্ঞান – সম্পূৰ্ণ নোট","সমাজবিজ্ঞানৰ পৰিচয়, শব্দ আৰু ধাৰণা, সামাজিক প্ৰতিষ্ঠান, সংস্কৃতি আৰু সামাজিকীকৰণ, গৱেষণা পদ্ধতি।"]},
  {id:"c12", price:99, mrp:149,
   en:["Class 12 Sociology – Full Notes","Indian Society, Demographic Structure, Social Inequality, Cultural Diversity, Social Change and Development."],
   as:["দ্বাদশ শ্ৰেণীৰ সমাজবিজ্ঞান – সম্পূৰ্ণ নোট","ভাৰতীয় সমাজ, জনসংখ্যাৰ গঠন, সামাজিক অসমতা, সাংস্কৃতিক বৈচিত্ৰ্য, সামাজিক পৰিৱৰ্তন আৰু উন্নয়ন।"]},
- {id:"imp", price:49, mrp:79,
+ {id:"imp", soon:true, price:49, mrp:79,
   en:["Important Questions + Previous Year Papers","Most repeated AHSEC questions with model answers. Class 11 and 12."],
   as:["গুৰুত্বপূৰ্ণ প্ৰশ্ন + আগৰ বছৰৰ প্ৰশ্নকাকত","AHSEC ত বাৰে বাৰে অহা প্ৰশ্ন আৰু আদৰ্শ উত্তৰ। একাদশ আৰু দ্বাদশ দুয়ো শ্ৰেণী।"]},
- {id:"all", price:199, mrp:327, best:true,
+ {id:"all", soon:true, price:199, mrp:327, best:true,
   en:["Complete Combo (Class 11 + 12 + Questions)","Everything above in one bundle. Best value."],
   as:["সম্পূৰ্ণ কম্বো (একাদশ + দ্বাদশ + প্ৰশ্ন)","ওপৰৰ সকলো এটা বাণ্ডলত। আটাইতকৈ লাভজনক।"]}
 ];
@@ -135,11 +137,11 @@ function render(){
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
   $("sname").textContent = SELLER;
   $("list").innerHTML = PRODUCTS.map(p => `
-   <div class="item ${p.best ? "best" : ""}">
+   <div class="item ${p.best ? "best" : ""} ${p.soon ? "locked" : ""}">
     ${p.best ? '<span class="tag">' + t.best + '</span>' : ""}
     <h3>${p[lang][0]}</h3><p>${p[lang][1]}</p>
     <div class="row"><span class="price">₹${p.price}<s>₹${p.mrp}</s></span>
-    <button type="button" data-id="${p.id}">${t.bn}</button></div>
+    ${p.soon ? '<button type="button" disabled>🔒 ' + t.soon + '</button>' : '<button type="button" data-id="' + p.id + '">' + t.bn + '</button>'}</div>
    </div>`).join("");
   if (current) fillSheet();
 }
@@ -158,6 +160,7 @@ document.querySelector(".lang").addEventListener("click", e => {
 $("list").addEventListener("click", e => {
   const b = e.target.closest("button[data-id]"); if (!b) return;
   current = PRODUCTS.find(p => p.id === b.dataset.id);
+  if (!current || current.soon) { current = null; return; }
   fillSheet();
   $("upiid").textContent = UPI_ID;
   $("msg").textContent = "";
